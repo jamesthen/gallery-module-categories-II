@@ -4,6 +4,7 @@ import './styles/main.scss';
 const categoryController = document.getElementById('category-controller');
 const thumbnailGallery = document.getElementById('thumbnail-gallery');
 const viewer = document.getElementById('viewer');
+const description = document.getElementById('description');
 
 let currentSeries;
 let currentSlide;
@@ -60,12 +61,19 @@ function setThumbnailGallery(title) {
         if ((currentSlide = slide.title)) {
           slot.classList.add('active');
           console.log(currentSeries + ' | ' + currentSlide);
+
+          viewer.style.backgroundImage = slide.img;
+          description.innerText = slide.description;
         }
       });
 
       thumbnailGallery.append(slot);
     });
   }
+}
+
+function setActive() {
+  const foundTitle = galleryData.find((gallery) => gallery.title === title);
 }
 
 displayGalleries();

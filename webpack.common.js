@@ -26,7 +26,7 @@ module.exports = {
   },
   plugins: [
     new HtmlWebPackPlugin({
-      title: '',
+      title: 'Series with Galleries',
       filename: 'index.html',
       template: 'src/index.html',
       varContent: 'This is variable content',
