@@ -4,8 +4,26 @@
 #thumbnail-gallery {
 }
 
+#pagination {
+  display: flex;
+  flex-direction: row;
+  padding: 10px;
+}
+
+.page-indicator {
+  width: 15px;
+  height: 15px;
+  background-color: tomato;
+  border: limegreen solid 2px;
+}
+
+.page-indicator-active {
+  background-color: royalblue;
+  border: crimson solid 2px;
+}
+
 .slot {
-  border: lightblue solid 3px;
+  -border: slateblue solid 2px;
 }
 
 .thumbnail {
@@ -15,11 +33,12 @@
 }
 
 .active {
-  border: magenta solid 3px;
+  border: crimson solid 2px;
 }
 
 #viewer {
   width: 100%;
   height: 500px;
   background-size: cover;
+  background-position: center;
 }

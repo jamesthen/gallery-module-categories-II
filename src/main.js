@@ -5,6 +5,7 @@ const categoryController = document.getElementById('category-controller');
 const thumbnailGallery = document.getElementById('thumbnail-gallery');
 const viewer = document.getElementById('viewer');
 const description = document.getElementById('description');
+const pagination = document.getElementById('pagination');
 
 let currentSeries;
 let currentSlide;
@@ -22,7 +23,8 @@ function displayGalleries() {
         button.classList.remove('active');
       });
       currentSeries = series.title;
-      setThumbnailGallery(series.title);
+      setThumbnailGallery(currentSeries);
+      setPagination(currentSeries);
       console.log(currentSeries);
 
       if (currentSeries == series.title) {
@@ -54,6 +56,7 @@ function setThumbnailGallery(title) {
 
       slot.addEventListener('click', () => {
         const slots = document.querySelectorAll('.slot');
+
         slots.forEach((slot) => {
           slot.classList.remove('active');
         });
@@ -68,6 +71,35 @@ function setThumbnailGallery(title) {
       });
 
       thumbnailGallery.append(slot);
+    });
+  }
+}
+
+function setPagination(series) {
+  pagination.innerHTML = '';
+
+  const foundTitle = galleryData.find((gallery) => gallery.title === series);
+  if (foundTitle) {
+    foundTitle.slides.forEach((slide) => {
+      const pageToken = document.createElement('div');
+      pageToken.classList.add('page-indicator');
+      pageToken.dataset.label = slide.title;
+
+      pageToken.addEventListener('click', () => {
+        currentSlide = pageToken.dataset.label;
+        pageToken.classList.add('page-indicator-active');
+
+        if (pageToken.dataset.label == currentSlide) {
+          const pageTokens = document.querySelectorAll('.page-indicator');
+          pageTokens.forEach((token) => {
+            token.classList.remove('page-indicator-active');
+          });
+        }
+
+        pageToken.classList.add('page-indicator-active');
+      });
+
+      pagination.appendChild(pageToken);
     });
   }
 }
