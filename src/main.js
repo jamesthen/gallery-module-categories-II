@@ -61,14 +61,20 @@ function setThumbnailGallery(title) {
           slot.classList.remove('active');
         });
         currentSlide = slide.title;
-        if ((currentSlide = slide.title)) {
+        if (currentSlide == slide.title) {
           slot.classList.add('active');
           console.log(currentSeries + ' | ' + currentSlide);
 
           viewer.style.backgroundImage = slide.img;
           description.innerText = slide.description;
         }
+        setPagination(foundTitle.title);
       });
+
+      if (currentSlide == slide.title) {
+        slot.classList.add('active');
+        console.log(currentSeries + ' | ' + currentSlide);
+      }
 
       thumbnailGallery.append(slot);
     });
@@ -87,18 +93,23 @@ function setPagination(series) {
 
       pageToken.addEventListener('click', () => {
         currentSlide = pageToken.dataset.label;
-        pageToken.classList.add('page-indicator-active');
+        const pageTokens = document.querySelectorAll('.page-indicator');
+        pageTokens.forEach((token) => {
+          token.classList.remove('page-indicator-active');
+        });
 
         if (pageToken.dataset.label == currentSlide) {
-          const pageTokens = document.querySelectorAll('.page-indicator');
-          pageTokens.forEach((token) => {
-            token.classList.remove('page-indicator-active');
-          });
+          pageToken.classList.add('page-indicator-active');
         }
 
-        pageToken.classList.add('page-indicator-active');
+        viewer.style.backgroundImage = slide.img;
+        description.innerText = slide.description;
+        setThumbnailGallery(foundTitle.title);
       });
 
+      if (pageToken.dataset.label == currentSlide) {
+        pageToken.classList.add('page-indicator-active');
+      }
       pagination.appendChild(pageToken);
     });
   }
